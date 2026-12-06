@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Miel del Valle · Miel natural de nuestras colmenas</title>
+  <meta name="description" content="Miel 100% natural, cosechada en nuestras colmenas. Miel de ulmo, quillay, multifloral y más. Pedidos con despacho a domicilio." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍯</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo">
+        <svg class="logo__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z" fill="currentColor"/><path d="M20 12 27 16v8l-7 4-7-4v-8Z" fill="#fff8e7"/></svg>
+        Miel del Valle
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="cartOpen" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Directo de la colmena a tu mesa</p>
+          <h1>Miel pura, cosechada con cariño</h1>
+          <p class="hero__lead">Producimos miel 100% natural, sin aditivos ni pasteurizar, en colmenas rodeadas de bosque nativo. Cada frasco guarda el sabor de las flores de la temporada.</p>
+          <div class="hero__cta">
+            <a href="#productos" class="btn btn--primary">Ver productos</a>
+            <a href="#nosotros" class="btn btn--ghost">Conócenos</a>
+          </div>
+          <ul class="hero__badges">
+            <li>🐝 100% natural</li>
+            <li>🚚 Despacho a domicilio</li>
+            <li>🌿 Apicultura responsable</li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <svg viewBox="0 0 320 360" class="jar">
+            <defs>
+              <linearGradient id="honey" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffc93c"/>
+                <stop offset="1" stop-color="#e08a00"/>
+              </linearGradient>
+            </defs>
+            <rect x="95" y="40" width="130" height="38" rx="8" fill="#7a4a12"/>
+            <rect x="95" y="40" width="130" height="12" rx="6" fill="#94601f"/>
+            <path d="M80 90h160c18 0 30 14 30 32v178c0 24-18 40-42 40H92c-24 0-42-16-42-40V122c0-18 12-32 30-32Z" fill="#fff8e7" opacity=".55"/>
+            <path d="M58 150h204v150c0 22-16 36-38 36H96c-22 0-38-14-38-36Z" fill="url(#honey)"/>
+            <rect x="92" y="190" width="136" height="90" rx="10" fill="#fff8e7"/>
+            <text x="160" y="228" text-anchor="middle" font-family="Fraunces, serif" font-size="22" font-weight="700" fill="#7a4a12">Miel</text>
+            <text x="160" y="256" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#b86e00">del Valle</text>
+            <path d="M75 110c0 30 0 60 0 80" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+          </svg>
+          <span class="bee bee--1">🐝</span>
+          <span class="bee bee--2">🐝</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="section" id="productos">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Nuestra tienda</p>
+          <h2>Elige tu miel favorita</h2>
+          <p>Todas nuestras mieles son cosechadas y envasadas por nosotros mismos.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist">
+          <button class="filter is-active" data-filter="all">Todas</button>
+          <button class="filter" data-filter="miel">Mieles</button>
+          <button class="filter" data-filter="especial">Especiales</button>
+          <button class="filter" data-filter="pack">Packs regalo</button>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section class="section section--alt" id="nosotros">
+      <div class="container about">
+        <div class="about__art" aria-hidden="true">
+          <div class="comb">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="about__text">
+          <p class="eyebrow">Nuestra historia</p>
+          <h2>Una familia, cientos de colmenas</h2>
+          <p>Comenzamos con tres colmenas en el patio de la casa familiar. Hoy cuidamos más de 200, siempre con el mismo principio: respetar a las abejas y su entorno.</p>
+          <p>No mezclamos, no calentamos y no agregamos nada. Lo que llega a tu mesa es exactamente lo que las abejas produjeron.</p>
+          <div class="stats">
+            <div><strong>+200</strong><span>colmenas</span></div>
+            <div><strong>15</strong><span>años de experiencia</span></div>
+            <div><strong>+3.000</strong><span>clientes felices</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section class="section" id="beneficios">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">¿Por qué miel natural?</p>
+          <h2>Dulce y llena de beneficios</h2>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature__icon">🛡️</div>
+            <h3>Antioxidante natural</h3>
+            <p>Rica en flavonoides y compuestos fenólicos que ayudan a proteger tus células.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">⚡</div>
+            <h3>Energía de calidad</h3>
+            <p>Una fuente de energía natural, ideal para el desayuno o antes de hacer deporte.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">🍵</div>
+            <h3>Alivia la garganta</h3>
+            <p>Un clásico de la abuela: una cucharada en un té caliente calma la tos.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon">🌸</div>
+            <h3>Sin procesar</h3>
+            <p>Conserva enzimas, polen y aromas que se pierden en la miel industrial.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Opiniones</p>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="testimonials">
+          <blockquote class="testimonial">
+            <p>“La miel de ulmo es increíble, nada que ver con la del supermercado. Ya voy en mi cuarto frasco.”</p>
+            <footer>★★★★★ · Cliente de Santiago</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>“Regalé el pack degustación en Navidad y fue un éxito. Muy bien presentado y llegó rapidísimo.”</p>
+            <footer>★★★★★ · Cliente de Viña del Mar</footer>
+          </blockquote>
+          <blockquote class="testimonial">
+            <p>“Se nota que es miel de verdad: se cristaliza, tiene aroma y un sabor muy intenso.”</p>
+            <footer>★★★★★ · Cliente de Concepción</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>¿Tienes dudas?</h2>
+        </div>
+        <details class="faq">
+          <summary>¿Por qué mi miel se cristalizó?</summary>
+          <p>¡Es una buena señal! La cristalización es un proceso natural de la miel pura. Si la prefieres líquida, entibia el frasco a baño maría (sin superar los 40 °C).</p>
+        </details>
+        <details class="faq">
+          <summary>¿Hacen despachos a todo Chile?</summary>
+          <p>Sí. Despachamos a todo el país por courier. En la Región Metropolitana el despacho es gratis por compras sobre $25.000.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Cómo pago mi pedido?</summary>
+          <p>Arma tu carrito y envíanos el pedido por WhatsApp. Te confirmamos stock y te enviamos los datos para transferencia o un link de pago.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Cuánto dura la miel?</summary>
+          <p>La miel bien guardada, en un lugar fresco y con la tapa cerrada, prácticamente no se echa a perder. Recomendamos consumirla dentro de 2 años.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="section section--honey" id="contacto">
+      <div class="container contact">
+        <div class="contact__text">
+          <h2>¿Quieres hacer un pedido especial?</h2>
+          <p>Ventas por mayor, regalos corporativos o matrimonios: escríbenos y armamos algo a tu medida.</p>
+          <ul class="contact__list">
+            <li>📍 Valle Central, Chile</li>
+            <li>📞 +56 9 1234 5678</li>
+            <li>✉️ contacto@mieldelvalle.cl</li>
+          </ul>
+        </div>
+        <form class="contact__form" id="contactForm">
+          <label>Nombre<input type="text" name="nombre" required /></label>
+          <label>Correo<input type="email" name="correo" required /></label>
+          <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+          <button type="submit" class="btn btn--dark">Enviar mensaje</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Miel del Valle · Hecho con 🍯 y mucho cariño</p>
+      <nav>
+        <a href="#productos">Productos</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Carrito -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart__head">
+      <h2>Tu carrito</h2>
+      <button class="cart__close" id="cartClose" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart__items" id="cartItems"></div>
+    <div class="cart__foot">
+      <div class="cart__row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+      <p class="cart__note" id="shippingNote"></p>
+      <button class="btn btn--primary btn--block" id="checkout">Pedir por WhatsApp</button>
+      <button class="btn btn--link" id="clearCart">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
