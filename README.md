@@ -1,4 +1,4 @@
-# Miel del Valle 🍯
+# Tres Colmenas 🍯
 
 Sitio web para vender miel. Es estático (HTML, CSS y JavaScript, sin dependencias): basta con abrir `index.html` o subirlo a cualquier hosting (GitHub Pages, Netlify, Vercel).
 

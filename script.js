@@ -159,7 +159,7 @@ $("#filters").addEventListener("click", (e) => {
 });
 
 // ===== Carrito =====
-const CART_KEY = "mieldelvalle-cart";
+const CART_KEY = "trescolmenas-cart";
 let cart = loadCart();
 
 function loadCart() {
