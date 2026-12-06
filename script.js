@@ -245,7 +245,10 @@ function renderCart() {
     : missing > 0
       ? `Te faltan ${clp(missing)} para despacho gratis en la RM 🚚`
       : "¡Tienes despacho gratis en la RM! 🎉";
-  $("#checkout").disabled = !cart.length;
+  const checkout = $("#checkout");
+  checkout.href = cart.length ? whatsappLink() : "#";
+  checkout.classList.toggle("is-disabled", !cart.length);
+  checkout.setAttribute("aria-disabled", String(!cart.length));
   $("#clearCart").hidden = !cart.length;
 }
 
@@ -266,16 +269,15 @@ $("#clearCart").addEventListener("click", () => {
   renderCart();
 });
 
-$("#checkout").addEventListener("click", () => {
-  if (!cart.length) return;
+function whatsappLink() {
   const lines = cart.map((it) => {
     const p = PRODUCTS.find((x) => x.id === it.id);
     const sz = p.sizes[it.size];
     return `• ${it.qty} × ${p.name} (${sz.label}) — ${clp(sz.price * it.qty)}`;
   });
   const msg = `¡Hola! Quiero hacer el siguiente pedido:\n\n${lines.join("\n")}\n\nTotal: ${clp(cartTotal())}`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-});
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
 
 // Abrir / cerrar carrito
 function toggleCart(open) {
