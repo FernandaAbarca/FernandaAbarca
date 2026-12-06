@@ -4,7 +4,7 @@ const WHATSAPP_NUMBER = "56912345678";
 const FREE_SHIPPING_FROM = 25000;
 
 // ===== Catálogo =====
-// color: color de la miel en el frasco · bg: fondo de la tarjeta
+// img: foto del producto (carpeta img/) · alt: descripción de la foto
 const PRODUCTS = [
   {
     id: "ulmo",
@@ -12,8 +12,8 @@ const PRODUCTS = [
     category: "miel",
     tag: "Más vendida",
     description: "Miel monofloral del sur de Chile. Cremosa, de aroma intenso y notas a vainilla.",
-    color: "#f3c25a",
-    bg: "#fff1c9",
+    img: "img/producto-ulmo.jpg",
+    alt: "Cucharón de madera sobre un frasco de miel",
     sizes: [{ label: "500 g", price: 8990 }, { label: "1 kg", price: 15990 }],
   },
   {
@@ -21,8 +21,8 @@ const PRODUCTS = [
     name: "Miel Multifloral",
     category: "miel",
     description: "Néctar de flores silvestres del valle. Sabor suave y equilibrado, ideal para el día a día.",
-    color: "#e9a323",
-    bg: "#ffe9b8",
+    img: "img/producto-multifloral.jpg",
+    alt: "Trozos de panal y cucharón de miel sobre una tabla de madera",
     sizes: [{ label: "500 g", price: 6490 }, { label: "1 kg", price: 11490 }],
   },
   {
@@ -30,8 +30,8 @@ const PRODUCTS = [
     name: "Miel de Quillay",
     category: "miel",
     description: "Clara y delicada, con un dulzor floral muy característico de la zona central.",
-    color: "#f7d77a",
-    bg: "#fff6d8",
+    img: "img/producto-quillay.jpg",
+    alt: "Miel clara en frasco de vidrio junto a un panal",
     sizes: [{ label: "500 g", price: 7990 }, { label: "1 kg", price: 13990 }],
   },
   {
@@ -40,8 +40,8 @@ const PRODUCTS = [
     category: "miel",
     tag: "Nueva",
     description: "Oscura e intensa, de bosque nativo. Con notas a caramelo y madera.",
-    color: "#a8570f",
-    bg: "#f6dcc0",
+    img: "img/producto-bosque.jpg",
+    alt: "Miel ámbar oscura cayendo de un cucharón",
     sizes: [{ label: "500 g", price: 8490 }, { label: "1 kg", price: 14990 }],
   },
   {
@@ -49,8 +49,8 @@ const PRODUCTS = [
     name: "Panal de Miel",
     category: "especial",
     description: "Trozo de panal natural tal como sale de la colmena. Para comer con queso o pan tostado.",
-    color: "#f5b324",
-    bg: "#ffecb0",
+    img: "img/producto-panal.jpg",
+    alt: "Trozo de panal con miel",
     sizes: [{ label: "250 g", price: 9990 }],
   },
   {
@@ -58,8 +58,8 @@ const PRODUCTS = [
     name: "Miel con Propóleo",
     category: "especial",
     description: "Miel multifloral enriquecida con extracto de propóleo. Perfecta para el invierno.",
-    color: "#c97a12",
-    bg: "#fbe2bd",
+    img: "img/producto-propoleo.jpg",
+    alt: "Miel cayendo de un cucharón en una taza",
     sizes: [{ label: "250 g", price: 6990 }, { label: "500 g", price: 11990 }],
   },
   {
@@ -68,8 +68,8 @@ const PRODUCTS = [
     category: "pack",
     tag: "Ideal regalo",
     description: "4 frascos de 120 g: ulmo, quillay, multifloral y bosque, en caja de regalo.",
-    color: "#f0b43c",
-    bg: "#ffe3a3",
+    img: "img/producto-degustacion.jpg",
+    alt: "Tabla con queso, pan y miel",
     sizes: [{ label: "4 × 120 g", price: 14990 }],
   },
   {
@@ -77,8 +77,8 @@ const PRODUCTS = [
     name: "Pack Familiar",
     category: "pack",
     description: "3 frascos de 1 kg de miel multifloral. Para que nunca falte en casa.",
-    color: "#e9a323",
-    bg: "#ffe9b8",
+    img: "img/producto-familiar.jpg",
+    alt: "Estantería con muchos frascos de miel",
     sizes: [{ label: "3 × 1 kg", price: 29990 }],
   },
 ];
@@ -86,17 +86,6 @@ const PRODUCTS = [
 // ===== Utilidades =====
 const $ = (sel) => document.querySelector(sel);
 const clp = (n) => "$" + n.toLocaleString("es-CL");
-
-function jarSVG(color) {
-  return `<svg viewBox="0 0 100 120" aria-hidden="true">
-    <rect x="28" y="6" width="44" height="14" rx="4" fill="#7a4a12"/>
-    <path d="M22 24h56c7 0 12 5 12 12v66c0 8-6 14-14 14H24c-8 0-14-6-14-14V36c0-7 5-12 12-12Z" fill="#ffffff" opacity=".6"/>
-    <path d="M12 48h76v54c0 8-6 13-13 13H25c-7 0-13-5-13-13Z" fill="${color}"/>
-    <rect x="26" y="62" width="48" height="30" rx="5" fill="#fff8e7"/>
-    <path d="M50 70l7 4v8l-7 4-7-4v-8Z" fill="${color}"/>
-    <path d="M18 34v22" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-  </svg>`;
-}
 
 // ===== Productos =====
 const productsEl = $("#products");
@@ -109,23 +98,23 @@ function renderProducts(filter = "all") {
       const s = selectedSize[p.id] ?? 0;
       return `
       <article class="product" style="animation-delay:${i * 60}ms">
-        <div class="product__media" style="background:${p.bg}">
+        <div class="product__media">
           ${p.tag ? `<span class="product__tag">${p.tag}</span>` : ""}
-          ${jarSVG(p.color)}
+          <img src="${p.img}" alt="${p.alt}" width="720" height="560" loading="lazy" />
         </div>
         <div class="product__body">
-          <h3>${p.name}</h3>
+          <div class="product__top">
+            <h3>${p.name}</h3>
+            <span class="price">${clp(p.sizes[s].price)}</span>
+          </div>
           <p>${p.description}</p>
-          <div class="product__sizes">
+          <div class="product__foot">
             ${p.sizes
               .map(
                 (sz, idx) =>
                   `<button class="size ${idx === s ? "is-active" : ""}" data-id="${p.id}" data-size="${idx}">${sz.label}</button>`
               )
               .join("")}
-          </div>
-          <div class="product__foot">
-            <span class="price">${clp(p.sizes[s].price)}</span>
             <button class="add-btn" data-add="${p.id}">Agregar</button>
           </div>
         </div>
@@ -183,7 +172,7 @@ function addToCart(id, size) {
   saveCart();
   renderCart();
   const p = PRODUCTS.find((x) => x.id === id);
-  showToast(`🍯 ${p.name} (${p.sizes[size].label}) agregado`);
+  showToast(`${p.name} (${p.sizes[size].label}) agregado`);
   const btn = $("#cartOpen");
   btn.classList.remove("bump");
   void btn.offsetWidth;
@@ -210,7 +199,7 @@ function renderCart() {
   $("#cartCount").textContent = count;
 
   if (!cart.length) {
-    itemsEl.innerHTML = `<div class="cart__empty"><span>🐝</span>Tu carrito está vacío.<br/>¡Agrega una miel rica!</div>`;
+    itemsEl.innerHTML = `<div class="cart__empty"><svg><use href="#logo"/></svg>Tu carrito está vacío.<br/>Elige una miel para empezar.</div>`;
   } else {
     itemsEl.innerHTML = cart
       .map((it, i) => {
@@ -218,7 +207,7 @@ function renderCart() {
         const sz = p.sizes[it.size];
         return `
         <div class="cart-item">
-          <div class="cart-item__thumb" style="background:${p.bg}">${jarSVG(p.color)}</div>
+          <img src="${p.img}" alt="" width="64" height="64" />
           <div>
             <div class="cart-item__name">${p.name}</div>
             <div class="cart-item__meta">${sz.label} · ${clp(sz.price)}</div>
@@ -243,8 +232,8 @@ function renderCart() {
   $("#shippingNote").textContent = !cart.length
     ? ""
     : missing > 0
-      ? `Te faltan ${clp(missing)} para despacho gratis en la RM 🚚`
-      : "¡Tienes despacho gratis en la RM! 🎉";
+      ? `Te faltan ${clp(missing)} para despacho gratis en la RM`
+      : "Tienes despacho gratis en la RM.";
   const checkout = $("#checkout");
   checkout.href = cart.length ? whatsappLink() : "#";
   checkout.classList.toggle("is-disabled", !cart.length);
@@ -320,9 +309,15 @@ $("#contactForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.target;
   const nombre = form.nombre.value.trim();
-  $("#formMsg").textContent = `¡Gracias, ${nombre}! Te responderemos pronto. 🐝`;
+  $("#formMsg").textContent = `¡Gracias, ${nombre}! Te responderemos pronto.`;
   form.reset();
 });
+
+// ===== Sombra del encabezado al hacer scroll =====
+const header = $("#header");
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 10);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
 // ===== Inicio =====
 $("#year").textContent = new Date().getFullYear();

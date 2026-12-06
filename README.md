@@ -12,4 +12,8 @@ Sitio web para vender miel. Es estático (HTML, CSS y JavaScript, sin dependenci
 - **Número de WhatsApp y monto para despacho gratis:** al inicio de `script.js` (`WHATSAPP_NUMBER`, `FREE_SHIPPING_FROM`).
 - **Productos y precios:** el arreglo `PRODUCTS` en `script.js`.
 - **Textos, dirección, teléfono y correo:** en `index.html`.
-- **Colores:** las variables al inicio de `styles.css`.
+- **Colores y tipografías:** las variables al inicio de `styles.css`.
+- **Fotos:** están en la carpeta `img/`. Para cambiar una, reemplaza el archivo manteniendo el nombre, o cambia la ruta `img` del producto en `script.js`.
+
+## Fotos
+Las fotos actuales son de [Unsplash](https://unsplash.com) (licencia libre, uso comercial permitido, sin atribución obligatoria). Son referenciales: lo ideal es reemplazarlas por fotos propias de los productos.
